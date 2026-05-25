@@ -1,0 +1,218 @@
+/* SoilFingerprint.css — Premium Soil Health Dashboard */
+
+.soil-page { }
+
+/* ── Circular Health Ring Card ── */
+.soil-gauge-card {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.soil-gauge-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(0,230,118,0.08) 0%, transparent 65%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* SVG Ring */
+.ring-container {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+.ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--color-surface-3);
+  stroke-width: 10;
+}
+
+.ring-fill {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), stroke 0.5s;
+}
+
+.ring-text-group {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.ring-score {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.ring-max-label {
+  font-size: var(--text-xs);
+  color: var(--text-ghost);
+  font-weight: 500;
+}
+
+.ring-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.soil-status-text {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ── NPK Chart Card ── */
+.npk-card {
+  padding: var(--space-lg);
+}
+
+.npk-card h3 {
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-lg);
+}
+
+.npk-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.npk-label {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  width: 86px;
+  flex-shrink: 0;
+}
+
+.npk-label span {
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.npk-bar-bg {
+  flex: 1;
+  height: 10px;
+  background: var(--color-surface-3);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.npk-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 8px currentColor;
+}
+
+.npk-val {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  width: 36px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.npk-warning {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.npk-warning p {
+  font-size: var(--text-xs);
+  color: var(--color-warning);
+  background: var(--color-warning-dim);
+  border: 1px solid rgba(255,152,0,0.2);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+}
+
+/* ── History Chart Card ── */
+.history-card {
+  padding: var(--space-lg);
+}
+
+.history-card h3 { margin-bottom: var(--space-lg); font-size: var(--text-lg); }
+
+.recharts-wrapper { border-radius: var(--radius-md); overflow: visible; }
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255,255,255,0.04) !important;
+}
+
+.recharts-tooltip-wrapper .custom-tooltip {
+  background: rgba(12, 30, 16, 0.95);
+  border: 1px solid var(--color-border-med);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-family: var(--font-heading);
+  backdrop-filter: blur(12px);
+}
+.custom-tooltip-label { font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: 4px; }
+.custom-tooltip-value { font-size: var(--text-lg); font-weight: 800; color: var(--color-primary); }
+
+/* Gauge fallback (old version) */
+.gauge-container { position: relative; width: 100%; max-width: 220px; margin: 0 auto; }
+.gauge-svg { width: 100%; overflow: visible; }
+.gauge-bg { fill: none; stroke: var(--color-surface-3); stroke-width: 8; stroke-linecap: round; }
+.gauge-fill { fill: none; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 125; transition: stroke-dashoffset 1s ease; }
+.gauge-text { position: absolute; top: 60%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+.score-num { font-family: var(--font-heading); font-size: 2.2rem; font-weight: 900; }
+.score-max { font-size: 0.85rem; color: var(--text-muted); }
+.soil-status { font-size: var(--text-sm); font-weight: 700; text-align: center; margin-top: var(--space-sm); }
+
+/* ── Insight Tags ── */
+.soil-insights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-sm);
+}
+
+.soil-insight-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  border: 1px solid;
+}

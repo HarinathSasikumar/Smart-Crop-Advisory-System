@@ -1,0 +1,297 @@
+/* CritEngine.css — Premium Animated Timeline */
+
+/* ── Page ── */
+.crit-page { }
+
+/* ── Timeline Section ── */
+.crit-timeline-section {
+  margin-bottom: var(--space-lg);
+}
+
+.crit-timeline-scroll {
+  overflow-x: auto;
+  padding-bottom: var(--space-md);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.crit-timeline-scroll::-webkit-scrollbar { display: none; }
+
+/* The horizontal track */
+.crit-timeline-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  min-width: max-content;
+  padding: var(--space-md) var(--space-sm);
+  position: relative;
+}
+
+/* Connecting line behind stages */
+.crit-timeline-line {
+  position: absolute;
+  top: calc(var(--space-md) + 28px);
+  left: calc(var(--space-sm) + 28px);
+  right: calc(var(--space-sm) + 28px);
+  height: 3px;
+  background: var(--color-surface-3);
+  border-radius: var(--radius-full);
+  z-index: 0;
+  overflow: hidden;
+}
+
+.crit-timeline-line-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 10px rgba(0, 230, 118, 0.4);
+}
+
+/* Each stage node */
+.crit-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  flex: 0 0 110px;
+  cursor: pointer;
+  padding-top: 4px;
+  transition: transform var(--transition-spring);
+}
+.crit-stage:hover { transform: translateY(-4px); }
+
+.crit-stage-node {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border: 3px solid transparent;
+  position: relative;
+  transition: all var(--transition-normal);
+  margin-bottom: var(--space-sm);
+  box-shadow: var(--shadow-card);
+}
+
+/* Risk color variants */
+.crit-stage-node.safe {
+  background: rgba(0, 230, 118, 0.12);
+  border-color: rgba(0, 230, 118, 0.4);
+}
+.crit-stage-node.safe:hover, .crit-stage.active .crit-stage-node.safe {
+  background: rgba(0, 230, 118, 0.22);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 24px rgba(0, 230, 118, 0.4);
+}
+
+.crit-stage-node.warning {
+  background: rgba(255, 214, 0, 0.12);
+  border-color: rgba(255, 214, 0, 0.4);
+}
+.crit-stage-node.warning:hover, .crit-stage.active .crit-stage-node.warning {
+  background: rgba(255, 214, 0, 0.22);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 24px rgba(255, 214, 0, 0.4);
+}
+
+.crit-stage-node.danger {
+  background: rgba(255, 68, 68, 0.12);
+  border-color: rgba(255, 68, 68, 0.4);
+}
+.crit-stage-node.danger:hover, .crit-stage.active .crit-stage-node.danger {
+  background: rgba(255, 68, 68, 0.22);
+  border-color: var(--color-danger);
+  box-shadow: 0 0 24px rgba(255, 68, 68, 0.4);
+  animation: borderPulse 1.5s infinite;
+}
+
+@keyframes borderPulse {
+  0%,100% { box-shadow: 0 0 16px rgba(255,68,68,0.3); }
+  50%      { box-shadow: 0 0 32px rgba(255,68,68,0.7); }
+}
+
+/* Current stage pulsing ring */
+.crit-stage.current-stage .crit-stage-node::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 230, 118, 0.5);
+  animation: pulse-ring 2s infinite;
+}
+
+.crit-stage-label {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.2;
+  max-width: 80px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.crit-stage.active .crit-stage-label, .crit-stage.current-stage .crit-stage-label {
+  color: var(--text-primary);
+}
+
+.crit-stage-badge {
+  margin-top: 4px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+.crit-stage-badge.safe    { background: rgba(0,230,118,0.12); color: var(--color-primary); border: 1px solid rgba(0,230,118,0.25); }
+.crit-stage-badge.warning { background: rgba(255,214,0,0.12); color: var(--color-accent);  border: 1px solid rgba(255,214,0,0.25); }
+.crit-stage-badge.danger  { background: rgba(255,68,68,0.12); color: var(--color-danger);  border: 1px solid rgba(255,68,68,0.25); }
+
+/* ── Tooltip Panel ── */
+.crit-tooltip-card {
+  padding: var(--space-lg);
+  animation: fadeInScale 0.25s ease forwards;
+}
+
+.crit-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.crit-tooltip-icon {
+  font-size: 2.4rem;
+  filter: drop-shadow(0 0 12px rgba(0,230,118,0.4));
+}
+
+.crit-tooltip-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.crit-tooltip-sub {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.crit-tooltip-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.crit-tooltip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.crit-action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-surface-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ── Risk Summary Cards ── */
+.risk-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: var(--space-lg);
+}
+
+.risk-summary-card {
+  padding: var(--space-md);
+}
+
+.risk-summary-icon { font-size: 1.5rem; margin-bottom: 6px; }
+.risk-summary-label { font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+.risk-summary-value { font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 800; color: var(--text-primary); }
+.risk-summary-sub   { font-size: var(--text-xs); color: var(--text-secondary); margin-top: 2px; }
+
+/* ── Crop Selector ── */
+.crit-crop-selector {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  margin-bottom: var(--space-md);
+}
+.crit-crop-selector::-webkit-scrollbar { display: none; }
+
+.crop-chip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--color-surface-2);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+}
+.crop-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-primary-dim);
+}
+.crop-chip.active {
+  background: var(--color-primary-dim);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 0 12px rgba(0, 230, 118, 0.2);
+}
+
+/* ── Mobile: vertical timeline ── */
+@media (max-width: 400px) {
+  .crit-timeline-track {
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: unset;
+    padding-left: var(--space-md);
+  }
+
+  .crit-timeline-line {
+    display: none;
+  }
+
+  .crit-stage {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-md);
+    flex: unset;
+    width: 100%;
+    padding: 6px 0;
+  }
+
+  .crit-stage-node {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+
+  .crit-stage-label { text-align: left; max-width: unset; }
+}

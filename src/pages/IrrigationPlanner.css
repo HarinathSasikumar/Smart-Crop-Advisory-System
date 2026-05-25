@@ -1,0 +1,165 @@
+/* IrrigationPlanner.css */
+.irrigation-page { gap: var(--space-sm); }
+
+.irr-form {
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+.irr-form h3 { margin-bottom: var(--space-md); }
+.irr-form .form-group { margin-bottom: var(--space-md); }
+
+/* Crop Picker */
+.crop-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.crop-pick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-sm) var(--space-xs);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+.crop-pick-btn span:first-child { font-size: 1.4rem; }
+.crop-pick-btn.active {
+  background: color-mix(in srgb, var(--ac, #00c853) 15%, transparent);
+  border-color: var(--ac, #00c853);
+  color: var(--ac, #00c853);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ac, #00c853) 25%, transparent);
+}
+.crop-pick-btn:hover:not(.active) {
+  background: var(--color-surface-2);
+  border-color: var(--color-border);
+}
+
+.range-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; }
+
+/* Summary Stats */
+.irr-results { gap: var(--space-md); }
+
+.irr-summary {
+  margin-bottom: var(--space-md);
+}
+
+.irr-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-md);
+  text-align: center;
+  gap: 4px;
+}
+.irr-stat-icon { font-size: 1.5rem; }
+.irr-stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-info);
+}
+.irr-stat-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+
+/* Method Card */
+.irr-method-card {
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.irr-method-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+}
+.irr-method-icon { font-size: 1.4rem; flex-shrink: 0; }
+.irr-method-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+.irr-method-value { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); }
+
+/* Timeline */
+.irr-timeline {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: var(--space-sm);
+  scrollbar-width: none;
+  margin-bottom: var(--space-md);
+}
+.irr-timeline::-webkit-scrollbar { display: none; }
+
+.timeline-day {
+  flex: 0 0 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-md) var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-align: center;
+  user-select: none;
+}
+
+.timeline-day.irrigate {
+  background: var(--color-info-dim);
+  border-color: rgba(64,196,255,0.3);
+}
+
+.timeline-day.skip {
+  opacity: 0.7;
+}
+
+.timeline-day.selected {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(64,196,255,0.3);
+}
+
+.timeline-day-label { font-size: 0.65rem; color: var(--text-muted); font-weight: 500; }
+.timeline-day-icon { font-size: 1.6rem; }
+.timeline-day-status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.timeline-day.irrigate .timeline-day-status { color: var(--color-info); }
+
+.timeline-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 1px solid rgba(64,196,255,0.2);
+  padding-top: 6px;
+  width: 100%;
+}
+.timeline-detail strong { font-size: 0.8rem; color: var(--color-info); }
+.timeline-detail span { font-size: 0.65rem; color: var(--text-muted); }
+
+/* Tips */
+.irr-tips-list { margin-bottom: var(--space-xl); }
+
+.tip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.tip-bullet {
+  color: var(--color-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tip-item p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }

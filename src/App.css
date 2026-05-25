@@ -1,0 +1,182 @@
+/* App.css — Shell layout — Premium Edition */
+
+/* ── Animated Mesh Background ── */
+.app-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+/* Glowing orbs behind everything */
+.app-shell::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  left: -10%;
+  width: 70vw;
+  height: 70vw;
+  max-width: 800px;
+  max-height: 800px;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 150, 60, 0.12) 0%,
+    rgba(0, 100, 40, 0.06) 40%,
+    transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: floatOrb1 20s ease-in-out infinite;
+  z-index: 0;
+}
+
+.app-shell::after {
+  content: '';
+  position: fixed;
+  bottom: -15%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 700px;
+  max-height: 700px;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 100, 200, 0.06) 0%,
+    rgba(0, 80, 30, 0.08) 40%,
+    transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: floatOrb2 25s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes floatOrb1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(4%, 6%) scale(1.05); }
+  66%       { transform: translate(-3%, 3%) scale(0.97); }
+}
+
+@keyframes floatOrb2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(-5%, -4%) scale(1.04); }
+  66%       { transform: translate(3%, -6%) scale(0.96); }
+}
+
+/* ── Main Content ── */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--bottom-nav-height);
+  position: relative;
+  z-index: 1;
+}
+
+/* Centre on wide screens */
+@media (min-width: 600px) {
+  .app-main {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+/* On desktop keep full page look */
+@media (min-width: 1024px) {
+  .app-main {
+    max-width: 600px;
+  }
+}
+
+/* ── Global SOS FAB ── */
+.sos-fab {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-height) + 14px);
+  right: var(--space-md);
+  background: linear-gradient(135deg, #ff4444, #cc0000);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 11px 20px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  box-shadow: 0 4px 16px rgba(255, 68, 68, 0.45);
+  cursor: pointer;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: pulse-danger 2.5s infinite;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(8px);
+}
+
+/* Danger pulse */
+@keyframes pulse-danger {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7); }
+  70%  { box-shadow: 0 0 0 16px rgba(255, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+}
+
+/* ── SOS Modal ── */
+.sos-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  animation: fadeInScale 0.25s ease forwards;
+}
+
+.sos-modal {
+  background: linear-gradient(135deg, rgba(20, 8, 8, 0.95), rgba(30, 6, 6, 0.9));
+  border: 2px solid rgba(255, 68, 68, 0.5);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.7),
+    0 0 40px rgba(255, 68, 68, 0.15),
+    inset 0 0 40px rgba(255, 68, 68, 0.05);
+  backdrop-filter: blur(20px);
+}
+
+.sos-modal h2 {
+  color: var(--color-danger);
+  margin-bottom: var(--space-md);
+  font-size: var(--text-3xl);
+  font-family: var(--font-heading);
+  font-weight: 900;
+  text-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+}
+
+.sos-modal p {
+  color: var(--text-primary);
+  margin-bottom: var(--space-xl);
+  line-height: 1.6;
+  font-size: var(--text-base);
+}
+
+.sos-actions {
+  display: flex;
+  gap: var(--space-md);
+  flex-direction: column;
+}
+
+/* ── Page Transition Wrapper ── */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}

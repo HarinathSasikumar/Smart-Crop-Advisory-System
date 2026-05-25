@@ -1,0 +1,130 @@
+// Multilingual translations for RT-SCAS
+const translations = {
+  en: {
+    code: 'en',
+    name: 'English',
+    flag: '🇬🇧',
+    greeting: 'Hello! I am your Smart Crop Advisory Assistant. How can I help you today?',
+    askWeather: 'What is the weather like today?',
+    askCrop: 'Which crop should I grow this season?',
+    askIrrigation: 'How much water does my crop need?',
+    askPest: 'My crop seems to have pests. What should I do?',
+    responses: {
+      weather: 'Based on current weather data, temperature is {temp}°C with {desc}. Humidity is {humidity}%. This is {rating} for farming.',
+      crop: 'For your region with {soil} soil in {season} season, I recommend {crops}. These crops suit your current weather conditions.',
+      irrigation: 'Your {crop} crop needs about {water} mm of water per week. Given current {weather} conditions, {advice}.',
+      pest: 'Pest activity is {level} this season. Key threats include {pests}. Use neem-based sprays as organic control.',
+    },
+    ui: {
+      dashboard: 'Dashboard',
+      crops: 'Crop Advisory',
+      irrigation: 'Irrigation',
+      pests: 'Pest Detection',
+      assistant: 'Assistant',
+      scan: 'Scan Now',
+      analyze: 'Analyze',
+    }
+  },
+  hi: {
+    code: 'hi',
+    name: 'हिंदी',
+    flag: '🇮🇳',
+    greeting: 'नमस्ते! मैं आपका स्मार्ट फसल सलाहकार हूं। आज मैं आपकी कैसे मदद कर सकता हूं?',
+    askWeather: 'आज मौसम कैसा है?',
+    askCrop: 'इस मौसम में मुझे कौन सी फसल उगानी चाहिए?',
+    askIrrigation: 'मेरी फसल को कितने पानी की जरूरत है?',
+    askPest: 'मेरी फसल में कीड़े लग गए हैं। मुझे क्या करना चाहिए?',
+    responses: {
+      weather: 'वर्तमान मौसम डेटा के अनुसार, तापमान {temp}°C है और {desc}। आर्द्रता {humidity}% है। यह खेती के लिए {rating} है।',
+      crop: 'आपके क्षेत्र में {soil} मिट्टी और {season} मौसम के लिए मैं {crops} की सिफारिश करता हूं।',
+      irrigation: 'आपकी {crop} फसल को प्रति सप्ताह लगभग {water} मिलीमीटर पानी चाहिए।',
+      pest: 'इस मौसम में कीट गतिविधि {level} है। मुख्य खतरों में {pests} शामिल हैं।',
+    },
+    ui: {
+      dashboard: 'डैशबोर्ड',
+      crops: 'फसल सलाह',
+      irrigation: 'सिंचाई',
+      pests: 'कीट पहचान',
+      assistant: 'सहायक',
+      scan: 'स्कैन करें',
+      analyze: 'विश्लेषण',
+    }
+  },
+  ta: {
+    code: 'ta',
+    name: 'தமிழ்',
+    flag: '🇮🇳',
+    greeting: 'வணக்கம்! நான் உங்கள் ஸ்மார்ட் பயிர் ஆலோசகர். இன்று நான் உங்களுக்கு எப்படி உதவலாம்?',
+    askWeather: 'இன்று வானிலை எப்படி இருக்கிறது?',
+    askCrop: 'இந்த சீசனில் நான் எந்த பயிரை வளர்க்க வேண்டும்?',
+    askIrrigation: 'என் பயிருக்கு எவ்வளவு தண்ணீர் தேவை?',
+    askPest: 'என் பயிரில் பூச்சிகள் இருக்கின்றன. நான் என்ன செய்ய வேண்டும்?',
+    responses: {
+      weather: 'தற்போதைய வானிலை தரவின்படி, வெப்பநிலை {temp}°C மற்றும் {desc}. ஈரப்பதம் {humidity}%.',
+      crop: 'உங்கள் பகுதி {soil} மண் மற்றும் {season} பருவத்திற்கு {crops} பரிந்துரைக்கிறேன்.',
+      irrigation: 'உங்கள் {crop} பயிருக்கு வாரத்திற்கு சுமார் {water} மி.மீ தண்ணீர் தேவை.',
+      pest: 'இந்த பருவத்தில் பூச்சி செயல்பாடு {level}. முக்கிய அச்சுறுத்தல்கள் {pests}.',
+    },
+    ui: {
+      dashboard: 'டாஷ்போர்டு',
+      crops: 'பயிர் ஆலோசனை',
+      irrigation: 'நீர்ப்பாசனம்',
+      pests: 'பூச்சி கண்டறிதல்',
+      assistant: 'உதவியாளர்',
+      scan: 'ஸ்கேன் செய்',
+      analyze: 'பகுப்பாய்வு',
+    }
+  },
+  te: {
+    code: 'te',
+    name: 'తెలుగు',
+    flag: '🇮🇳',
+    greeting: 'నమస్కారం! నేను మీ స్మార్ట్ పంట సలహాదారు. ఈరోజు నేను మీకు ఎలా సహాయం చేయగలను?',
+    askWeather: 'ఈరోజు వాతావరణం ఎలా ఉంది?',
+    askCrop: 'ఈ సీజన్‌లో నేను ఏ పంట పండించాలి?',
+    askIrrigation: 'నా పంటకు ఎంత నీరు అవసరం?',
+    askPest: 'నా పంటలో చీడలు ఉన్నాయి. నేను ఏమి చేయాలి?',
+    responses: {
+      weather: 'ప్రస్తుత వాతావరణ డేటా ప్రకారం, ఉష్ణోగ్రత {temp}°C మరియు {desc}. తేమ {humidity}%.',
+      crop: 'మీ ప్రాంతంలో {soil} నేల మరియు {season} సీజన్‌కు {crops} సిఫారసు చేస్తున్నాను.',
+      irrigation: 'మీ {crop} పంటకు వారానికి సుమారు {water} మి.మీ నీరు అవసరం.',
+      pest: 'ఈ సీజన్‌లో చీడ కార్యకలాపం {level}. ప్రధాన ముప్పులు {pests}.',
+    },
+    ui: {
+      dashboard: 'డాష్‌బోర్డ్',
+      crops: 'పంట సలహా',
+      irrigation: 'నీటిపారుదల',
+      pests: 'చీడ గుర్తింపు',
+      assistant: 'సహాయకుడు',
+      scan: 'స్కాన్ చేయి',
+      analyze: 'విశ్లేషించు',
+    }
+  },
+  kn: {
+    code: 'kn',
+    name: 'ಕನ್ನಡ',
+    flag: '🇮🇳',
+    greeting: 'ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಸ್ಮಾರ್ಟ್ ಬೆಳೆ ಸಲಹೆಗಾರ. ಇಂದು ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?',
+    askWeather: 'ಇಂದು ಹವಾಮಾನ ಹೇಗಿದೆ?',
+    askCrop: 'ಈ ಋತುವಿನಲ್ಲಿ ನಾನು ಯಾವ ಬೆಳೆ ಬೆಳೆಯಬೇಕು?',
+    askIrrigation: 'ನನ್ನ ಬೆಳೆಗೆ ಎಷ್ಟು ನೀರು ಬೇಕು?',
+    askPest: 'ನನ್ನ ಬೆಳೆಯಲ್ಲಿ ಕೀಟಗಳಿವೆ. ನಾನು ಏನು ಮಾಡಬೇಕು?',
+    responses: {
+      weather: 'ಪ್ರಸ್ತುತ ಹವಾಮಾನ ಡೇಟಾ ಪ್ರಕಾರ, ತಾಪಮಾನ {temp}°C ಮತ್ತು {desc}. ಆರ್ದ್ರತೆ {humidity}%.',
+      crop: 'ನಿಮ್ಮ ಪ್ರದೇಶದಲ್ಲಿ {soil} ಮಣ್ಣು ಮತ್ತು {season} ಋತುವಿಗೆ {crops} ಶಿಫಾರಸು ಮಾಡುತ್ತೇನೆ.',
+      irrigation: 'ನಿಮ್ಮ {crop} ಬೆಳೆಗೆ ವಾರಕ್ಕೆ ಸುಮಾರು {water} ಮಿ.ಮೀ ನೀರು ಬೇಕು.',
+      pest: 'ಈ ಋತುವಿನಲ್ಲಿ ಕೀಟ ಚಟುವಟಿಕೆ {level}. ಮುಖ್ಯ ಬೆದರಿಕೆಗಳು {pests}.',
+    },
+    ui: {
+      dashboard: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
+      crops: 'ಬೆಳೆ ಸಲಹೆ',
+      irrigation: 'ನೀರಾವರಿ',
+      pests: 'ಕೀಟ ಪತ್ತೆ',
+      assistant: 'ಸಹಾಯಕ',
+      scan: 'ಸ್ಕ್ಯಾನ್ ಮಾಡಿ',
+      analyze: 'ವಿಶ್ಲೇಷಿಸಿ',
+    }
+  },
+};
+
+export default translations;
